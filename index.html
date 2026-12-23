@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitts's Law Experiment — Lab 2 &amp; Homework 2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <p class="eyebrow">HCI &amp; UX Engineering &middot; Lab 2 &amp; Homework 2</p>
+      <h1>JavaScript Fitts's Law Experiment</h1>
+      <p class="subtitle">
+        20 trials &middot; Target widths <code>W = 16 / 32 / 64 px</code> &middot;
+        Model: <code>MT = a + b(ID)</code> where <code>ID = log₂(D / W + 1)</code>
+      </p>
+    </header>
+
+    <section class="status-bar" aria-label="Experiment status">
+      <div class="stat-pill">
+        <span class="stat-label">Trial</span>
+        <strong id="trial-counter">0 / 20</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Target Width (W)</span>
+        <strong id="current-width">—</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Misses</span>
+        <strong id="miss-counter">0</strong>
+      </div>
+      <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+    </section>
+
+    <section class="arena-wrapper">
+      <div id="arena" class="arena" role="application" aria-label="Fitts's Law clicking area">
+        <div id="start-overlay" class="start-overlay">
+          <h2>Ready to test your pointing speed?</h2>
+          <p>
+            Click the <strong>Start</strong> button below, then click each colored circle as
+            <strong>quickly and accurately</strong> as you can for 20 trials.
+          </p>
+          <button id="start-btn" class="btn btn-primary" type="button">Start 20 Trials</button>
+        </div>
+        <button id="target" class="target hidden" type="button" aria-label="Click target"></button>
+      </div>
+    </section>
+
+    <section id="results-section" class="results hidden" aria-live="polite">
+      <div class="results-header">
+        <h2>Your Results</h2>
+        <div class="results-actions">
+          <button id="export-csv-btn" class="btn btn-secondary" type="button">Export CSV</button>
+          <button id="run-again-btn" class="btn btn-primary" type="button">Run Again</button>
+        </div>
+      </div>
+
+      <div class="equation-banner">
+        <span>Fitted Fitts's Law Model:</span>
+        <code id="equation-text">MT = — + —(ID)</code>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Intercept (a)</span>
+          <strong id="metric-a" class="metric-value">—</strong>
+          <span class="metric-hint">Base reaction / startup time (ms)</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Slope (b)</span>
+          <strong id="metric-b" class="metric-value">—</strong>
+          <span class="metric-hint">Time per bit of difficulty (ms/bit)</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Goodness of Fit (R²)</span>
+          <strong id="metric-r2" class="metric-value">—</strong>
+          <span class="metric-hint">Closer to 1.0 = stronger linear fit</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Throughput (1000 / b)</span>
+          <strong id="metric-tp" class="metric-value">—</strong>
+          <span class="metric-hint">Information rate (bits/sec)</span>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Movement Time (MT) vs. Index of Difficulty (ID)</h3>
+        <canvas id="regression-chart" width="760" height="360"></canvas>
+      </div>
+
+      <div class="table-card">
+        <h3>Trial Data (20 Trials)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Trial</th>
+                <th>Width W (px)</th>
+                <th>Distance D (px)</th>
+                <th>ID (bits)</th>
+                <th>MT (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
